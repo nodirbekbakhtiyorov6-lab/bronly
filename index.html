@@ -576,7 +576,27 @@ dialog.tips[open]{max-width:calc(100vw - 20px)}
 .stats strong,.number{color:var(--green)}
 .brand .pin{fill:#db794c}
 </style>
-</head><body>
+<style>
+.prefs{max-width:840px;margin:0 auto 28px;display:grid;gap:14px}
+.prefIntro{padding:4px 2px 8px}.prefIntro h2{font-size:24px;margin:0 0 4px;letter-spacing:-.8px}.prefIntro p,.prefHeading p,.prefNote{color:var(--mute);margin:0;font-size:14px;line-height:1.5}
+.prefCard{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px}
+.prefHeading{display:flex;align-items:center;gap:13px;margin-bottom:15px}.prefHeading h3{margin:0 0 3px;font-size:17px;letter-spacing:-.4px}
+.prefIcon,.prefAvatar{width:42px;height:42px;border-radius:12px;background:var(--selected);color:var(--green);display:grid;place-items:center;font-size:22px;flex:none}
+.prefAvatar{font-weight:700;font-size:19px}
+.themeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.themeChoice{padding:7px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center;color:var(--ink);font-size:13px}
+.themeChoice[aria-pressed=true]{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+.themeChoice strong{color:var(--green)}.themePreview{grid-column:1/-1;display:block;height:65px;border-radius:7px;background:#edf2f3;position:relative;overflow:hidden;border:1px solid #87959b40}
+.themePreview:before{content:"";position:absolute;inset:0 auto 0 0;width:23%;background:#c4d8dc}
+.themePreview i,.themePreview b,.themePreview em{position:absolute;display:block;left:31%;right:9%;height:8%;border-radius:3px;background:#90a7ad;top:23%}
+.themePreview b{top:43%;right:24%}.themePreview em{top:63%;right:15%;height:20%;background:#79aab2}
+.themePreview.dark{background:#263238}.themePreview.dark:before{background:#182126}.themePreview.dark i,.themePreview.dark b{background:#637983}.themePreview.dark em{background:#4a8089}
+.themePreview.auto{background:linear-gradient(110deg,#edf2f3 50%,#263238 50%)}
+.prefSelect{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--mute)}.prefSelect select{min-width:150px;margin:0}
+.prefRole{margin-left:auto;border-radius:20px;padding:5px 10px;background:var(--selected);color:var(--green);font-size:12px}
+.prefExit{color:var(--red);font-size:14px}.prefHelp summary{cursor:pointer;font-weight:650}.prefHelp p{color:var(--mute);line-height:1.5}
+@media(max-width:520px){.prefCard{padding:14px}.themeChoices{gap:5px}.themeChoice{padding:5px;font-size:11px}.themePreview{height:48px}.prefHeading{gap:8px}.prefRole{padding:4px 6px}.prefSelect select{min-width:110px}}
+</style></head><body>
 <div id="boarding" aria-hidden="true">
 <svg viewBox="0 0 500 330" fill="currentColor">
 <defs>
@@ -980,7 +1000,21 @@ return `<div class="hero"><section>${data.some(x=>x.demo)?`<button data-p="set" 
 <div class="split"><div class="panel">${heading('next','list')}${records(a.filter(b=>b.from>=td).slice(0,6))}</div><div class="panel">${heading('tasks','tasks')}<div style="height:12px"></div>${taskRows(todo.slice(0,5))}<button class="link" data-addtask>＋ ${t('tasks')}</button></div></div><div class="panel">${heading('pay','pay')}${totals(bookings())}</div>`}
 function totals(a){return [...new Set(a.map(curOf))].map(c=>{let l=a.filter(b=>curOf(b)==c&&b.status!='cancel');return '<div class="flex" style="margin-top:12px">'+['sale','paid','debt','over'].map((k,i)=>`<div style="flex:1;min-width:125px"><small>${t(k)}</small><b>${fmt(round(l.reduce((s,b)=>s+[+b.sale||0,paid(b),balance(b),late(b)?balance(b):0][i],0)),c)}</b></div>`).join('')+'</div>'}).join('')}
 const select=(k,a,v,attr='')=>`<label>${t(k)}<select name="${k}" ${attr}>${opts(a.map(x=>[x,t(x)||x]),v)}</select></label>`
-function settings(){return `<div class="panel"><h2>${t('help')}</h2><p>${t('guide')}</p><div class="two"><label>${t('lang')}<select data-c="lang">${opts([['ru','Русский'],['uz','O‘zbekcha'],['en','English']],cfg.lang)}</select></label>${select('theme',['light','dark','auto'],cfg.theme,'data-c="theme"')}</div><h3>${esc(me.name)} · ${roles[me.role]}</h3><p>${esc(me.email)}</p><p>Данные доступны сотрудникам вашей фирмы. Не вносите паспортные данные и реквизиты карт. В открытых карточках изменения других сотрудников появятся после закрытия.</p><a href="/signout-with-chatgpt?return_to=/" target="_top">Выйти</a></div>`}
+function settings(){
+const tr=(ru,en,uz)=>ui(ru,en,uz)
+const themes=[['light',tr('Светлая','Light','Yorug‘')],['dark',tr('Тёмная','Dark','Qorong‘i')],['auto',tr('Системная','System','Tizim')]]
+return `<section class="prefs">
+<div class="prefIntro"><h2>${t('set')}</h2><p>${tr('Настройте рабочее пространство под себя.','Personalize your workspace.','Ish joyingizni sozlang.')}</p></div>
+<div class="prefCard"><div class="prefHeading"><span class="prefIcon">◐</span><div><h3>${t('theme')}</h3><p>${tr('Внешний вид интерфейса','Interface appearance','Interfeys ko‘rinishi')}</p></div></div>
+<div class="themeChoices">${themes.map(([k,label])=>`<button type="button" class="themeChoice" data-theme-choice="${k}" aria-pressed="${cfg.theme===k}"><span class="themePreview ${k}"><i></i><b></b><em></em></span><span>${label}</span><strong aria-hidden="true">${cfg.theme===k?'✓':''}</strong></button>`).join('')}</div></div>
+<div class="prefCard"><div class="prefHeading"><span class="prefIcon">文</span><div><h3>${t('lang')}</h3><p>${tr('Язык меню и элементов интерфейса','Language for menus and controls','Menyu va interfeys tili')}</p></div></div>
+<label class="prefSelect"><span>${t('lang')}</span><select data-c="lang">${opts([['ru','Русский'],['uz','O‘zbekcha'],['en','English']],cfg.lang)}</select></label></div>
+<div class="prefCard"><div class="prefHeading"><span class="prefAvatar">${esc(me.name.slice(0,1))}</span><div><h3>${esc(me.name)}</h3><p>${esc(me.email)}</p></div><span class="prefRole">${roles[me.role]}</span></div>
+${demoMode?`<p class="prefNote">${tr('Демонстрационный аккаунт','Demo account','Demo akkaunt')}</p>`:`<a class="prefExit" href="/signout-with-chatgpt?return_to=/" target="_top">${tr('Выйти из аккаунта','Sign out','Chiqish')}</a>`}</div>
+<details class="prefCard prefHelp"><summary>${tr('Помощь и безопасность','Help and security','Yordam va xavfsizlik')}</summary><p>${t('guide')}</p><p>${tr('Не вносите паспортные данные и реквизиты карт.','Do not enter passport or card details.','Pasport yoki karta ma’lumotlarini kiritmang.')}</p><button data-guide>${tr('Открыть руководство','Open guide','Qo‘llanma')}</button></details>
+</section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-choice]');if(!b)return;cfg.theme=b.dataset.themeChoice;store('tourcfg',cfg);render()})
+
 const digits=x=>String(x||'').replace(/\D/g,'')
 function clients(){
 let groups=new Map()
