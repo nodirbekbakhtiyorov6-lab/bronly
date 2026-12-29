@@ -753,6 +753,14 @@ dialog.tips[open]{max-width:calc(100vw - 20px)}
 @media(max-width:980px){.hotelCalendarLayout{grid-template-columns:1fr;gap:18px}.hotelCalendarMonth{position:static}.hotelCalendarDayPanel{position:static;max-height:none;overflow:visible;padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}.hotelCalendarDayPanel .hotelCalendarBack{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:8px 10px;margin-bottom:14px;border:1px solid var(--line);background:var(--card)}.hotelCalendarShortHint{display:block;color:var(--mute);font-size:12px;margin:8px 0 0}}
 @media(max-width:600px){#hotelDetails.calendarMode{width:calc(100% - 12px);max-height:calc(100dvh - 16px)}#hotelDetails.calendarMode .hotelDetailHead{padding:12px 14px}#hotelDetails.calendarMode .hotelDetailBody{padding:11px 10px 16px}#hotelDetails.calendarMode .hotelModalFooter{padding:10px 12px}.hotelCalendarDay{min-height:80px;grid-template-rows:18px auto minmax(26px,auto);gap:2px;padding:4px 2px}.hotelCalendarRoomNum{font-size:14px;padding-left:1px}.hotelCalendarRoomNum small{display:inline;font-size:8px}.hotelCalendarMoves{font-size:10px;gap:2px}.hotelCalendarMoves>span{padding:2px 3px;gap:1px}.hotelCalendarMoves .moveShort{display:inline}.hotelCalendarMoves .moveLong{display:none}.hotelCalendarLegend{font-size:10px;gap:6px 9px;padding:8px}.hotelCalendarDayPanel .hotelStayRoom{padding:9px}.hotelCalendarTop p{font-size:11px}}
 
+.hotelOccupancy.hotelOccupancyWithGroups{display:grid;gap:9px}
+.hotelOccupancyHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px}
+.hotelOccupancyMetrics{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}
+.hotelOccupancyMetrics .hotelCount{margin:0;min-width:0;flex-wrap:wrap}
+.hotelOccupancyMetrics .hotelGroupCount{border-left:1px solid var(--line);padding-left:14px}
+.hotelOccupancyMetrics .hotelGroupCount strong{color:var(--green)}
+@media(max-width:360px){.hotelOccupancyMetrics{gap:8px}.hotelOccupancyMetrics .hotelGroupCount{padding-left:9px}}
+
 </style></head><body>
 <div id="boarding" aria-hidden="true">
 <svg viewBox="0 0 500 330" fill="currentColor">
@@ -1121,10 +1129,10 @@ function drawHotelDetail(){
 function openHotelDetail(k){if(!Object.hasOwn(hotels,k))return;hotelDetailKey=k;hotelDetailTab='now';hotelCalendarDate=td;hotelCalendarMonth=td.slice(0,7);drawHotelDetail();if(!hotelDetail.open)hotelDetail.showModal();hotelDetail.scrollTop=0;}
 
 function hotelCard(k,v){
- const count=hotelOccupancy(k),types=TYPES.filter(x=>v.p?.[x]);
+ const stays=hotelStays(k),count=stays.reduce((n,b)=>n+(+b.people||0),0),groups=stays.length,types=TYPES.filter(x=>v.p?.[x]);
  return `<article class="hotelCard hotelOpenCard" data-hotel-open="${esc(k)}" data-hotel-search="${esc(v.name.toLowerCase())}">
  <button class="hotelCardHead hotelCardLink" type="button" data-hopen="${esc(k)}"><span class="hotelMark" aria-hidden="true">▥</span><span class="hotelTitle"><strong>${esc(v.name)}</strong><small>${esc(hotelCityName(cityOf(k,v)))}</small></span><span class="hotelOpenArrow" aria-hidden="true">›</span></button>
- <div class="hotelOccupancy"><div><small>${ui('Проживают сейчас','Staying now','Hozir yashayotganlar')}</small><div class="hotelCount"><strong>${count}</strong><span>${t('ppl')}</span></div></div><span class="hotelStatus ${count?'active':''}"><i></i>${count?ui('Есть гости','Guests in house','Mehmonlar bor'):ui('Нет гостей','No guests','Mehmonlar yo‘q')}</span></div>
+ <div class="hotelOccupancy hotelOccupancyWithGroups"><div class="hotelOccupancyHeading"><small>${ui('Проживают сейчас','Staying now','Hozir yashayotganlar')}</small><span class="hotelStatus ${count?'active':''}"><i></i>${count?ui('Есть гости','Guests in house','Mehmonlar bor'):ui('Нет гостей','No guests','Mehmonlar yo‘q')}</span></div><div class="hotelOccupancyMetrics"><div class="hotelCount"><strong>${count}</strong><span>${t('ppl')}</span></div><div class="hotelCount hotelGroupCount"><strong>${groups}</strong><span>${ui(groups%100>=11&&groups%100<=14?'групп':groups%10===1?'группа':groups%10>=2&&groups%10<=4?'группы':'групп',groups===1?'group':'groups','guruh')}</span></div></div></div>
  <div class="hotelCapacityLine"><span>${ui('Всего номеров','Total rooms','Jami xonalar')}</span><b>${hotelCapacity(v)??'—'}</b></div><div class="hotelRatesTitle"><b>${ui('Тарифы номеров','Room rates','Xona tariflari')}</b><span>${esc(v.cur)} / ${ui('ночь','night','tun')}</span></div>
  <div class="hotelPrices"><div class="hotelPriceHead"><span>${t('type')}</span><span>${ui('Отелю','Cost','Tannarx')}</span><span>${ui('Клиенту','Retail','Mijozga')}</span></div>
  ${types.map(x=>`<div class="hotelPriceRow"><b>${x}</b><span>${esc(hotelPriceText(v.p[x],v.cur))}</span><strong>${esc(hotelPriceText(v.retail?.[x]||v.p[x],v.cur))}</strong></div>`).join('')||`<p class="hotelNoRates">${t('noprice')}</p>`}</div>
