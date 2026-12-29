@@ -761,6 +761,43 @@ dialog.tips[open]{max-width:calc(100vw - 20px)}
 .hotelOccupancyMetrics .hotelGroupCount strong{color:var(--green)}
 @media(max-width:360px){.hotelOccupancyMetrics{gap:8px}.hotelOccupancyMetrics .hotelGroupCount{padding-left:9px}}
 
+
+/* Activity history */
+.historyView{display:grid;gap:16px;max-width:1440px;margin:0 auto 24px}
+.historyOverview{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px}
+.historyStat{min-width:0;display:flex;align-items:center;gap:13px;padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.historyStatIcon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--selected);color:var(--green)}
+.historyStatIcon svg{width:20px;height:20px}
+.historyStat small{display:block;color:var(--mute);font-size:12px;line-height:1.35;margin:0 0 6px}.historyStat b{display:block;font-size:24px;font-weight:730;letter-spacing:-.6px;line-height:1.1;font-variant-numeric:tabular-nums}.historyStat:last-child b{font-size:17px;letter-spacing:-.2px}.historyStat:last-child .historyStatIcon{background:var(--card);color:var(--mute)}
+.historyJournal{background:var(--bg);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.historyFilters{display:grid;grid-template-columns:minmax(160px,1.5fr) minmax(125px,1fr) minmax(135px,1fr) minmax(125px,.85fr) minmax(125px,.85fr) auto;gap:9px;align-items:end;padding:15px 16px;border-bottom:1px solid var(--line)}
+.historyFilters label{min-width:0;display:grid;gap:5px;font-size:11px;font-weight:650;color:var(--mute);margin:0}
+.historyFilters input,.historyFilters select{width:100%;min-width:0;height:39px;min-height:39px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font-size:13px;padding:8px 10px;margin:0;box-sizing:border-box}
+.historySearchWrap{position:relative;min-width:0}.historySearchWrap svg{position:absolute;left:10px;top:11px;width:17px;height:17px;color:var(--mute);pointer-events:none}.historySearchWrap input{padding-left:34px}
+.historyReset{min-height:39px;white-space:nowrap;background:var(--card);border:1px solid var(--line);font-size:12px;padding:8px 11px}
+.historyTableSummary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;color:var(--mute);font-size:12px}.historyTableSummary b{color:var(--ink);font-weight:650}.historyTableSummary>span:last-child{font-size:11px}
+.historyTable{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}.historyTable col:nth-child(1){width:29%}.historyTable col:nth-child(2){width:37%}.historyTable col:nth-child(3){width:24%}.historyTable col:nth-child(4){width:10%}
+.historyTable th,.historyTable td{text-align:left;padding:11px 16px;border:0;border-bottom:1px solid var(--line);vertical-align:middle;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.historyTable thead th{background:var(--card);font-size:11px;font-weight:650;color:var(--mute);white-space:nowrap;padding-top:10px;padding-bottom:10px}
+.historyTable .historyDate th{background:color-mix(in srgb,var(--card) 55%,var(--bg));font-size:12px;font-weight:680;padding:8px 16px;color:var(--ink)}
+.historyDateInner{display:flex;align-items:center;gap:9px}.historyDateInner small{color:var(--mute);font-size:11px;font-weight:500}
+.historyRecord:last-child td{border-bottom:0}.historyRecord:hover{background:color-mix(in srgb,var(--hover) 45%,var(--bg))}
+.historyAction{display:flex;align-items:center;gap:10px;min-width:0}.historyEventIcon{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--card);color:var(--mute)}
+.historyEventIcon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.historyEventIcon.created{background:#4fa57b24;color:#277c56}.historyEventIcon.edited{background:#5e90ca22;color:#416da0}.historyEventIcon.stay{background:#549ca52a;color:#286d79}.historyEventIcon.payment{background:#a58d452b;color:#8c681e}.historyEventIcon.cancel{background:#c96e6424;color:#a64b43}
+:root[data-theme=dark] .historyEventIcon.created{color:#97d7b7}:root[data-theme=dark] .historyEventIcon.edited{color:#a2c9f3}:root[data-theme=dark] .historyEventIcon.stay{color:#98d7dc}:root[data-theme=dark] .historyEventIcon.payment{color:#e8cf82}:root[data-theme=dark] .historyEventIcon.cancel{color:#f1aaa4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .historyEventIcon.created{color:#97d7b7}:root:not([data-theme=light]) .historyEventIcon.edited{color:#a2c9f3}:root:not([data-theme=light]) .historyEventIcon.stay{color:#98d7dc}:root:not([data-theme=light]) .historyEventIcon.payment{color:#e8cf82}:root:not([data-theme=light]) .historyEventIcon.cancel{color:#f1aaa4}}
+.historyAction strong{font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.historyBooking{display:grid;gap:3px;min-width:0;text-align:left}.historyBooking strong{font-weight:650;font-size:13px}.historyBooking small{font-size:11px;color:var(--mute);font-weight:500}
+button.historyBooking{background:none;border:0;padding:0;color:var(--ink);width:100%;justify-items:start;line-height:1.4}button.historyBooking:hover strong{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.historyEmployee{display:flex;align-items:center;gap:8px;min-width:0}.historyAvatar{width:27px;height:27px;flex:none;display:grid;place-items:center;background:var(--selected);color:var(--green);font-size:11px;font-weight:700;border-radius:50%}.historyEmployee span:last-child{overflow-wrap:anywhere}
+.historyTime{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.historyFooter{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;color:var(--mute);font-size:12px}
+.historyPager{display:flex;align-items:center;gap:8px}.historyPager button{width:34px;height:34px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0;font-size:20px;line-height:1}.historyPager button:disabled{opacity:.4;cursor:default}.historyPager b{font-size:12px;font-weight:650;color:var(--ink);white-space:nowrap}
+.historyEmpty{text-align:center;padding:42px 16px;color:var(--mute)}.historyEmpty strong{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}.historyEmpty p{margin:0 0 14px;font-size:13px}.historyEmpty .historyReset{display:inline-block;min-height:36px}
+@media(max-width:1250px){.historyFilters{grid-template-columns:repeat(3,minmax(0,1fr))}.historyReset{justify-self:start}.historyTable th,.historyTable td{padding-left:12px;padding-right:12px}}
+@media(max-width:720px){.historyView{gap:12px}.historyOverview{grid-template-columns:1fr 1fr;gap:8px}.historyStat{padding:11px;gap:8px}.historyStat:last-child{grid-column:1/-1}.historyStatIcon{width:32px;height:32px}.historyStatIcon svg{width:17px;height:17px}.historyStat b{font-size:21px}.historyStat small{font-size:11px}.historyFilters{grid-template-columns:1fr 1fr;padding:12px;gap:9px}.historyFilters label:first-child{grid-column:1/-1}.historyFilters input,.historyFilters select{font-size:16px;height:42px}.historyFilters .historyReset{grid-column:1/-1;justify-self:end;min-height:36px}.historyTableSummary{padding:12px}.historyTableSummary>span:last-child{display:none}.historyTable,.historyTable tbody{display:block}.historyTable colgroup,.historyTable thead{display:none}.historyTable .historyDate{display:block}.historyTable .historyDate th{display:block;padding:9px 12px}.historyTable .historyRecord{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding:13px 12px;border-bottom:1px solid var(--line)}.historyTable .historyRecord td{display:block;padding:0;border:0;min-width:0}.historyRecord td:nth-child(1){grid-column:1;grid-row:1}.historyRecord td:nth-child(2){grid-column:1;grid-row:2;padding-left:40px}.historyRecord td:nth-child(3){grid-column:1/-1;grid-row:3;padding-left:40px}.historyRecord td:nth-child(4){grid-column:2;grid-row:1;align-self:center;justify-self:end}.historyAction strong{font-size:13px}.historyEmployee{font-size:12px}.historyAvatar{width:21px;height:21px;font-size:10px}.historyFooter{padding:12px}.historyFooter>span{max-width:60%}}
+
 </style></head><body>
 <div id="boarding" aria-hidden="true">
 <svg viewBox="0 0 500 330" fill="currentColor">
@@ -869,7 +906,8 @@ function populate(){
  }}
  if(date>=td&&date<=shift(td,7))b.tasks.push({date:shift(date,-1),title:['Уточнить время рейса','Отправить ваучеры','Проверить список гостей'][no%3],done:false})
  }
- data.push(b);hist.push({no,ts:+new Date(shift(date,-50)+'T10:00:00'),act:'created',group:b.group,by:b.owner})
+ data.push(b);const demoHistory=(act,d,hour)=>{if(d<=td)hist.push({no,ts:Math.min(Date.now(),+new Date(d+'T'+String(hour).padStart(2,'0')+':'+String((no*7)%60).padStart(2,'0')+':00')),act,group:b.group,by:b.owner})};
+ demoHistory('created',shift(date,-50),10);if(status!=='cancel'){demoHistory('a_booked',shift(date,-35),11);for(const p of b.payments)demoHistory('createdPay',p.date,12);if(['in','done'].includes(status))demoHistory('a_in',date,14);if(status==='done')demoHistory('a_done',to,11)}else demoHistory('a_cancel',shift(date,-3),15);
  }
  }
  if(offset<=0)costs.push({key:'e:office'+m,category:'office',currency:'USD',no:0,amount:680,date:iso(new Date(y,m,1)),note:'Аренда офиса'})
@@ -1027,7 +1065,54 @@ let hist=[];function log(b,act){hist.unshift({ts:Date.now(),no:b.no,group:b.grou
 const line=h=>`<div class="mute">${new Date(h.ts).toLocaleString('ru-RU')}: ${t(h.act)||t('edited')} (${esc(h.by)})</div>`;
 function details(b){const g=b.guests||[],rooms=[...new Set(g.map(x=>x.room))];
 return (g.length?`<details open><summary>${t('guests')}: ${g.length}, ${t('kids')}: ${g.filter(x=>x.child).length}</summary>${rooms.map(r=>`<p><b>${t('room')} ${esc(r||'—')}</b>${g.filter(x=>x.room==r).map(x=>`<br>${esc(x.name)}${x.pass?', '+esc(x.pass):''}${x.child?` (${t('child')}${x.age?', '+esc(x.age):''})`:''}`).join('')}</p>`).join('')}</details>`:'')+`<details><summary>${t('log')}</summary>${hist.filter(h=>h.no==b.no).map(line).join('')}</details>`}
-function logPage(){return `<div class="bar">${menuBtn()}<h1>${t('log')}</h1></div>${hist.map(h=>`<div class="item"><b>№${h.no} · ${esc(h.group)}</b>${line(h)}</div>`).join('')||`<p>${t('none')}</p>`}`}
+let historyFilters={query:'',employee:'',action:'',from:'',to:'',page:1};
+const historyPageSize=24;
+const historyLocale=()=>({ru:'ru-RU',en:'en-US',uz:'uz-Latn-UZ'}[cfg.lang]||'ru-RU');
+const historyDate=h=>{const d=new Date(h.ts);return Number.isNaN(+d)?'':iso(d)};
+const historyDateLabel=d=>d?new Date(d+'T12:00:00').toLocaleDateString(historyLocale(),{day:'numeric',month:'long',year:'numeric'}):ui('Без даты','No date','Sanasiz');
+const historyTime=h=>historyDate(h)?new Date(h.ts).toLocaleTimeString(historyLocale(),{hour:'2-digit',minute:'2-digit',hour12:false}):'—';
+const historyEmployee=h=>String(h.by||'').trim()||ui('Не указан','Not specified','Ko‘rsatilmagan');
+function historyActionLabel(a){
+ const labels={docs:ui('Документы обновлены','Documents updated','Hujjatlar yangilandi'),tasks:ui('Задача обновлена','Task updated','Vazifa yangilandi'),a_done:ui('Поездка завершена','Trip completed','Safar yakunlandi'),a_cancel:ui('Бронь отменена','Booking cancelled','Bron bekor qilindi'),refund:ui('Возврат оплаты','Payment refunded','To‘lov qaytarildi')};
+ return labels[a]||t(a)||ui('Изменение записи','Record changed','Yozuv o‘zgartirildi');
+}
+function historyEventIcon(a){
+ const kinds={created:'created',a_booked:'created',a_offer:'edited',edited:'edited',a_guests:'edited',docs:'edited',tasks:'edited',a_in:'stay',a_done:'stay',createdPay:'payment',refund:'payment',a_cancel:'cancel',a_off:'cancel',deleted:'cancel'};
+ const kind=kinds[a]||'neutral',paths={created:'M12 5v14M5 12h14',edited:'M4 20l4-.8L20 7l-3-3L5 16zM14 7l3 3',stay:'M4 12l5 5L20 6',payment:'M3 6h18v12H3zM3 10h18M7 15h3',cancel:'M7 7l10 10M17 7L7 17',neutral:'M12 8v5M12 17h.01M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18'};
+ return `<span class="historyEventIcon ${kind}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${paths[kind]}"/></svg></span>`;
+}
+function historySorted(){return [...hist].sort((a,b)=>(+new Date(b.ts)||0)-(+new Date(a.ts)||0))}
+function historyMatching(all){
+ const f=historyFilters,q=f.query.trim().toLocaleLowerCase();
+ return all.filter(h=>{const d=historyDate(h);return (!f.employee||historyEmployee(h)===f.employee)&&(!f.action||h.act===f.action)&&(!f.from||(d&&d>=f.from))&&(!f.to||(d&&d<=f.to))&&(!q||[h.no,h.group,historyEmployee(h),historyActionLabel(h.act)].join(' ').toLocaleLowerCase().includes(q.replace(/^№\s*/,'')))});
+}
+function historyOptions(values,selected,placeholder,label=x=>x){
+ return `<option value="">${esc(placeholder)}</option>`+values.map(v=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(label(v))}</option>`).join('');
+}
+function historyResetButton(){return `<button class="historyReset" type="button" data-history-reset>${ui('Сбросить','Reset','Tozalash')}</button>`}
+function historyResults(){
+ const all=historySorted(),filtered=historyMatching(all),pages=Math.max(1,Math.ceil(filtered.length/historyPageSize));historyFilters.page=Math.min(Math.max(1,historyFilters.page),pages);
+ const start=(historyFilters.page-1)*historyPageSize,shown=filtered.slice(start,start+historyPageSize);
+ const bookingsByNo=new Map(data.map(b=>[String(b.no),b])),dayCounts=new Map();for(const h of filtered){const date=historyDate(h);dayCounts.set(date,(dayCounts.get(date)||0)+1)}
+ let last=null;
+ const body=shown.map(h=>{const d=historyDate(h),newDay=d!==last;last=d;const b=bookingsByNo.get(String(h.no)),name=historyEmployee(h),group=h.group||b?.group||ui('Запись без названия','Untitled record','Nomsiz yozuv');
+ const booking=`<strong>${esc(group)}</strong>${h.no?`<small>№${esc(h.no)}</small>`:''}`;
+ return (newDay?`<tr class="historyDate"><th scope="rowgroup" colspan="4"><div class="historyDateInner">${esc(historyDateLabel(d))}<small>· ${dayCounts.get(d)} ${ui(dayCounts.get(d)%100>=11&&dayCounts.get(d)%100<=14?'событий':dayCounts.get(d)%10===1?'событие':dayCounts.get(d)%10>=2&&dayCounts.get(d)%10<=4?'события':'событий',dayCounts.get(d)===1?'event':'events','hodisa')}</small></div></th></tr>`:'')+`<tr class="historyRecord"><td><div class="historyAction">${historyEventIcon(h.act)}<strong>${esc(historyActionLabel(h.act))}</strong></div></td><td>${b?`<button class="historyBooking" type="button" data-o="${esc(b.id)}" aria-label="${esc(ui('Открыть бронь','Open booking','Bronni ochish')+' №'+h.no+' · '+group)}">${booking}</button>`:`<div class="historyBooking">${booking}</div>`}</td><td><div class="historyEmployee"><span class="historyAvatar" aria-hidden="true">${esc(name.split(/\s+/).slice(0,2).map(n=>n[0]||'').join('').toUpperCase())}</span><span>${esc(name)}</span></div></td><td class="historyTime">${esc(historyTime(h))}</td></tr>`;
+ }).join('');
+ return `<div class="historyTableSummary" aria-live="polite"><span>${ui('Найдено событий','Events found','Topilgan hodisalar')}: <b>${filtered.length.toLocaleString(historyLocale())}</b></span><span>${ui('Сначала новые','Newest first','Avval yangilari')}</span></div>${shown.length?`<table class="historyTable" aria-label="${ui('Журнал действий','Activity log','Amallar jurnali')}"><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">${ui('Действие','Action','Amal')}</th><th scope="col">${ui('Бронь / группа','Booking / group','Bron / guruh')}</th><th scope="col">${ui('Сотрудник','Employee','Xodim')}</th><th scope="col">${ui('Время','Time','Vaqt')}</th></tr></thead><tbody>${body}</tbody></table><div class="historyFooter"><span>${start+1}–${start+shown.length} ${ui('из','of','dan')} ${filtered.length}</span><div class="historyPager"><button data-history-page="-1" type="button" aria-label="${ui('Предыдущая страница','Previous page','Oldingi sahifa')}" ${historyFilters.page===1?'disabled':''}>‹</button><b>${historyFilters.page} / ${pages}</b><button data-history-page="1" type="button" aria-label="${ui('Следующая страница','Next page','Keyingi sahifa')}" ${historyFilters.page===pages?'disabled':''}>›</button></div></div>`:`<div class="historyEmpty"><strong>${historyFilters.from&&historyFilters.to&&historyFilters.from>historyFilters.to?ui('Проверьте период','Check the date range','Davrni tekshiring'):ui('Событий не найдено','No events found','Hodisalar topilmadi')}</strong><p>${ui('Измените параметры поиска или сбросьте фильтры.','Change your search or reset filters.','Qidiruvni o‘zgartiring yoki filtrlarni tozalang.')}</p>${historyResetButton()}</div>`}`;
+}
+function logPage(){
+ const all=historySorted(),employees=[...new Set(all.map(historyEmployee))].sort((a,b)=>a.localeCompare(b,cfg.lang)),actions=[...new Set(all.map(h=>h.act).filter(Boolean))].sort((a,b)=>historyActionLabel(a).localeCompare(historyActionLabel(b),cfg.lang));
+ const last=all[0],f=historyFilters;
+ if(f.employee&&!employees.includes(f.employee))f.employee='';if(f.action&&!actions.includes(f.action))f.action='';
+ const metric=(k,label,value)=>`<div class="historyStat"><span class="historyStatIcon" aria-hidden="true">${icon(k)}</span><div><small>${label}</small><b>${esc(value)}</b></div></div>`;
+ return `<section class="historyView"><div class="historyOverview">${metric('log',ui('Всего событий','Total events','Jami hodisalar'),all.length.toLocaleString(historyLocale()))}${metric('team',ui('Сотрудников в журнале','Employees in log','Jurnaldagi xodimlar'),employees.length.toLocaleString(historyLocale()))}${metric('cal',ui('Последнее действие','Last activity','Oxirgi amal'),last?nice(historyDate(last))+' · '+historyTime(last):'—')}</div><div class="historyJournal"><div class="historyFilters"><label>${ui('Поиск','Search','Qidiruv')}<span class="historySearchWrap">${icon('find')}<input type="search" data-history-filter="query" placeholder="${ui('Группа, номер, сотрудник…','Group, number, employee…','Guruh, raqam, xodim…')}" value="${esc(f.query)}"></span></label><label>${ui('Сотрудник','Employee','Xodim')}<select data-history-filter="employee">${historyOptions(employees,f.employee,ui('Все сотрудники','All employees','Barcha xodimlar'))}</select></label><label>${ui('Действие','Action','Amal')}<select data-history-filter="action">${historyOptions(actions,f.action,ui('Все действия','All actions','Barcha amallar'),historyActionLabel)}</select></label><label>${ui('С даты','From date','Sanadan')}<input type="date" data-history-filter="from" value="${esc(f.from)}"></label><label>${ui('По дату','To date','Sanagacha')}<input type="date" data-history-filter="to" value="${esc(f.to)}"></label>${historyResetButton()}</div><div id="historyResults">${historyResults()}</div></div></section>`;
+}
+function updateHistoryResults(){const node=document.querySelector('#historyResults');if(node)node.innerHTML=historyResults()}
+document.addEventListener('input',e=>{if(e.target.dataset.historyFilter==='query'){historyFilters.query=e.target.value;historyFilters.page=1;updateHistoryResults()}});
+document.addEventListener('change',e=>{const key=e.target.dataset.historyFilter;if(['employee','action','from','to'].includes(key)){historyFilters[key]=e.target.value;historyFilters.page=1;updateHistoryResults()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('historyReset'in b.dataset){historyFilters={query:'',employee:'',action:'',from:'',to:'',page:1};render()}else if('historyPage'in b.dataset){historyFilters.page+=Number(b.dataset.historyPage);updateHistoryResults();document.querySelector('.historyJournal')?.scrollIntoView({block:'start',behavior:'auto'})}});
+
 const TYPES=['SNGL','ST','SD','SPT','JSD','JST'];
 let hotels={},he='';
 Object.assign(L.ru,{hot:'Гостиницы',type:'Тип номера',night1:'за ночь',addr:'Добавить номер',noprice:'Нет цены по договору',total:'Итого',hname:'Название гостиницы',prices:'Цены за номер за ночь по договору'});
@@ -1347,7 +1432,7 @@ if(!me)return;Object.assign(L[cfg.lang],{currency:t('money'),cur:t('money'),repo
 $('#side').innerHTML=`<div class="brand">${LOGO} Bronly <button data-x>×</button></div>`+['work','cal','home','leads','clients','list','tasks','pay',...(finance()?['report']:[]),'manage','hot',...(director()&&!demoMode?['team']:[]),'log','set'].map(k=>paths[k]?`<button data-p="${k}" class="${page==k?'on':''}">${icon(k)}${t(k)}</button>`:`<small>${t(k)}</small>`).join('')+`<footer><div id="sync">${demoMode?"Демо · без записи":"Синхронизировано"}</div><button data-p="set"><span class="av">${esc(cfg.name.slice(0,1))}</span><span>${esc(cfg.name)}<small style="margin:2px 0;letter-spacing:0">${roles[me.role]}</small></span></button></footer>`
 $('#day').innerHTML='<button data-x>✕</button>'+agenda()
 const main=['cal','log','hot'].includes(page),filters=page=='pay'?['debt','over']:page=='leads'?['lead','offer']:page=='search'?stages:['active','arrive',...stages.slice(2)]
-$('#view').innerHTML=`<div class="top">${menuBtn()}<h1>${page=='search'?t('all'):t(page)}</h1>${page==='hot'?'':`<div class="finder">${icon("find")}<input id="q" placeholder="${t('find')}" value="${esc(q)}"></div>`}${page==='hot'?'':['leads','clients'].includes(page)?`<button class="p" data-lead>＋ ${t('lead')}</button>`:page=='tasks'?`<button class="p" data-addtask>＋ ${t('tasks')}</button>`:`<button class="p" data-new>＋ ${t('add')}</button>`}</div>${modeBar()}`+(page=='team'?team():page=='report'?report():page=='cal'?schedule():main?[cal,logPage,hotPage][['cal','log','hot'].indexOf(page)]().replace(menuBtn(),'').replace('<h1>'+t(page)+'</h1>',''):page=='home'?home():page=='clients'?clients():page=='set'?settings():page=='tasks'?`<div class="panel">${taskRows(tasks())}</div>`:(page=='pay'?`<div class="panel"><h2>${t('pay')} · ${t('all')}</h2>${totals(bookings())}</div>`:'')+`<div class="bar">${['',...filters].map(k=>`<button data-filter="${k}" class="${filter==k?'p':''}">${t(k||'all')}</button>`).join('')}</div><div class="panel" id="rows">${rows()}</div>`)+(data.some(b=>b.demo)?`<p><button class="link" data-p="set">${t('demo')} · ${t('set')} →</button></p>`:'')
+$('#view').innerHTML=`<div class="top">${menuBtn()}<h1>${page=='search'?t('all'):t(page)}</h1>${['hot','log'].includes(page)?'':`<div class="finder">${icon("find")}<input id="q" placeholder="${t('find')}" value="${esc(q)}"></div>`}${['hot','log'].includes(page)?'':['leads','clients'].includes(page)?`<button class="p" data-lead>＋ ${t('lead')}</button>`:page=='tasks'?`<button class="p" data-addtask>＋ ${t('tasks')}</button>`:`<button class="p" data-new>＋ ${t('add')}</button>`}</div>${modeBar()}`+(page=='team'?team():page=='report'?report():page=='cal'?schedule():main?[cal,logPage,hotPage][['cal','log','hot'].indexOf(page)]().replace(menuBtn(),'').replace('<h1>'+t(page)+'</h1>',''):page=='home'?home():page=='clients'?clients():page=='set'?settings():page=='tasks'?`<div class="panel">${taskRows(tasks())}</div>`:(page=='pay'?`<div class="panel"><h2>${t('pay')} · ${t('all')}</h2>${totals(bookings())}</div>`:'')+`<div class="bar">${['',...filters].map(k=>`<button data-filter="${k}" class="${filter==k?'p':''}">${t(k||'all')}</button>`).join('')}</div><div class="panel" id="rows">${rows()}</div>`)+(data.some(b=>b.demo)?`<p><button class="link" data-p="set">${t('demo')} · ${t('set')} →</button></p>`:'')
 if(page==='hot')filterHotelCards();$('#mobileNav').innerHTML=mobileNav();anim='';if(cd.open)drawCard();permissions();enterPage()}
 function mobileNav(){
  const nav=(k,label=t(k))=>`<button data-p="${k}" ${page===k?'aria-current="page"':''}>${icon(k)}<b>${label}</b></button>`
