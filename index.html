@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="bronly-release" content="hotel-detail-2026-12-29">
+<meta name="bronly-release" content="hotel-calendar-2026-12-29">
 <title>Bronly • Travel CRM</title>
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#f5f5f7;--ink:#17181a;--mute:#6e7178;--line:#e4e4e8;--acc:#17181a;--red:#e0372f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -692,6 +692,34 @@ dialog.tips[open]{max-width:calc(100vw - 20px)}
 @media(max-width:720px){#hotelDetails{width:calc(100% - 18px);max-height:92dvh}.hotelDetailHead{padding:14px 16px}.hotelDetailName h2{font-size:18px}.hotelDetailBody{padding:15px 14px 18px}.hotelDetailStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hotelDetailStats>div{padding:11px}.hotelDetailStats strong{font-size:24px}.hotelStayGroup summary{grid-template-columns:minmax(0,1fr) 14px;gap:9px;padding:12px}.hotelStayName{grid-column:1}.hotelStayDates{grid-column:1;grid-row:2;max-width:230px}.hotelStayChevron{grid-column:2;grid-row:1/3}.hotelStayBody{padding:12px}.hotelStayRooms{grid-template-columns:repeat(2,minmax(0,1fr))}.hotelStayRoom{padding:9px}.hotelDetailSection h3{font-size:15px}}
 @media(max-width:360px){.hotelStayRooms{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#hotelDetails[open]{animation:none}}
+
+/* Hotel booking calendar */
+.hotelDetailTabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--card);margin:0 0 18px}
+.hotelDetailTabs button{flex:1;background:transparent;color:var(--mute);font-weight:650;font-size:13px;min-height:39px;border-radius:8px;padding:9px 12px}.hotelDetailTabs button[aria-pressed=true]{background:var(--bg);color:var(--green);box-shadow:0 1px 5px #00000010}
+.hotelCalendarPanel{min-width:0}.hotelCalendarTop{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 13px}
+.hotelCalendarTop h3,.hotelSelectedDate h3{font-size:16px;line-height:1.3;margin:0;color:var(--ink);letter-spacing:-.2px}.hotelCalendarTop p{color:var(--mute);font-size:11px;margin:4px 0 0}
+.hotelCalendarToday{flex:none;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:650;padding:8px 12px;min-height:36px}
+.hotelCalendarFrame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.hotelCalendarNav{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--card);border-bottom:1px solid var(--line);gap:8px}.hotelCalendarNav strong{font-size:14px;text-transform:capitalize}.hotelCalendarNav button{display:grid;place-items:center;width:33px;height:33px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:23px;line-height:1}
+.hotelCalendarGrid{padding:0 8px 8px}.hotelCalendarWeekdays,.hotelCalendarDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hotelCalendarWeekdays span{font-size:10px;color:var(--mute);text-align:center;font-weight:650;text-transform:uppercase;padding:9px 0 5px}
+.hotelCalendarDay{display:grid;grid-template-areas:"date moves" "rooms rooms";grid-template-columns:minmax(0,1fr) auto;gap:2px;align-items:center;min-width:0;min-height:61px;padding:6px;border:1px solid var(--line);background:var(--bg);border-radius:8px;color:var(--ink);text-align:left;position:relative;font-variant-numeric:tabular-nums}
+.hotelCalendarDay:hover{background:var(--hover)}.hotelCalendarDay.hasRooms{background:color-mix(in srgb,var(--selected) 48%,var(--bg))}.hotelCalendarDay[aria-pressed=true]{border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus);background:var(--selected)}.hotelCalendarDay.outside{opacity:.55}.hotelCalendarDay.overCapacity{border-color:var(--red)}
+.hotelCalendarDateNum{grid-area:date;align-self:start;justify-self:start;font-weight:700;font-size:12px;line-height:1;min-width:20px;min-height:20px;display:grid;place-items:center;border-radius:6px}.hotelCalendarDay.isToday .hotelCalendarDateNum{background:#326f79;color:#fff}
+.hotelCalendarMoves{grid-area:moves;display:flex;align-items:center;justify-content:flex-end;align-self:start;flex-wrap:wrap;gap:2px;font-size:9px;line-height:1.1;font-weight:750}.hotelCalendarMoves>span{white-space:nowrap;border-radius:4px;padding:3px 2px}.hotelCalendarMoves>span[hidden]{display:none!important}
+.hotelCalendarMoves .arrival{color:#267d5b;background:#4cab7222}.hotelCalendarMoves .departure{color:#a65d20;background:#df9e4326}
+:root[data-theme=dark] .hotelCalendarMoves .arrival{color:#90d3ae}:root[data-theme=dark] .hotelCalendarMoves .departure{color:#f2c284}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hotelCalendarMoves .arrival{color:#90d3ae}:root:not([data-theme=light]) .hotelCalendarMoves .departure{color:#f2c284}}
+.hotelCalendarRoomNum{grid-area:rooms;align-self:end;font-size:17px;font-weight:750;line-height:1.1;color:var(--mute);padding:2px 0 0 2px}.hotelCalendarDay.hasRooms .hotelCalendarRoomNum{color:var(--green)}.hotelCalendarRoomNum small{font-size:9px;color:var(--mute);font-weight:500}
+.hotelCalendarLegend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 12px;border-top:1px solid var(--line);font-size:10px;color:var(--mute)}.hotelCalendarLegend>span{display:flex;align-items:center;gap:5px}
+.hotelCalendarLegendDot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}.hotelCalendarLegendDot.arrival{background:#4ca47a}.hotelCalendarLegendDot.departure{background:#d59a52}.hotelCalendarLegendDot.overnight{background:#518e99}
+.hotelSelectedDate{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:21px 0 10px}.hotelSelectedDate>span{font-size:11px;color:var(--mute)}
+.hotelCalendarMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hotelCalendarMetrics>div{display:grid;gap:7px;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px}.hotelCalendarMetrics small{font-size:11px;color:var(--mute);line-height:1.3}.hotelCalendarMetrics strong{font-size:22px;font-weight:750;letter-spacing:-.6px;line-height:1.1;overflow-wrap:anywhere}.hotelCalendarMetrics .overnight strong{color:var(--green)}
+.hotelCalendarCapacity{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;background:var(--card)}.hotelCalendarCapacity>div:first-child{font-size:11px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}.hotelCalendarCapacity b{color:var(--ink);font-size:12px}
+.hotelCalendarProgress{height:7px;border-radius:10px;background:var(--line);overflow:hidden}.hotelCalendarProgress span{display:block;height:100%;background:#518e99;border-radius:10px}.hotelCalendarWarning{font-size:12px;color:var(--red);margin:8px 0 0}
+.hotelScheduleList{display:grid;gap:15px}.hotelScheduleSection{display:grid;gap:8px}.hotelScheduleLabel{display:flex;align-items:center;gap:8px}.hotelScheduleLabel h4{margin:0;font-size:14px}.hotelScheduleLabel>span:last-child{margin-left:auto;font-size:11px;color:var(--mute)}.hotelScheduleEmpty{font-size:12px;color:var(--mute);padding:9px 12px;background:var(--card);border-radius:8px;margin:0}
+.hotelCalendarPanel button:focus-visible,.hotelDetailTabs button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+@media(max-width:720px){.hotelDetailTabs{margin-bottom:15px}.hotelDetailTabs button{font-size:12px;min-height:40px}.hotelCalendarTop h3{font-size:15px}.hotelCalendarGrid{padding:0 4px 5px}.hotelCalendarDays,.hotelCalendarWeekdays{gap:2px}.hotelCalendarDay{min-height:60px;grid-template-areas:"date" "moves" "rooms";grid-template-columns:1fr;grid-template-rows:18px minmax(12px,auto) 1fr;gap:0;padding:3px}.hotelCalendarDateNum{font-size:11px;min-width:17px;min-height:17px}.hotelCalendarMoves{width:100%;justify-content:flex-start;gap:1px;font-size:8px}.hotelCalendarMoves>span{padding:1px 1px}.hotelCalendarRoomNum{font-size:14px;padding:0 0 1px 1px}.hotelCalendarRoomNum small{display:none}.hotelCalendarWeekdays span{font-size:9px}.hotelCalendarLegend{gap:5px 10px;padding:8px;font-size:9px}.hotelCalendarMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hotelCalendarMetrics strong{font-size:21px}.hotelCalendarCapacity{padding:10px}}
 </style></head><body>
 <div id="boarding" aria-hidden="true">
 <svg viewBox="0 0 500 330" fill="currentColor">
@@ -993,18 +1021,67 @@ function hotelDetailGroup(b,i){
  ${missing||unassigned?`<p class="hotelStayNote">${missing?ui('Гостей без записи: ','Guests missing from list: ','Ro‘yxatda yo‘q mehmonlar: ')+missing:''}${missing&&unassigned?' · ':''}${unassigned?ui('Без номера: ','Without room: ','Xonasiz: ')+unassigned:''}</p>`:''}
  <button type="button" class="hotelSecondary" data-hbooking="${esc(b.id)}">${ui('Открыть бронь','Open booking','Bronni ochish')} <span aria-hidden="true">↗</span></button></div></details>`;
 }
+let hotelDetailTab='now',hotelCalendarDate='',hotelCalendarMonth='';
+function hotelCalendarRecords(k){
+ return data.filter(b=>String(b.hotel||'').trim().toLowerCase()===k&&!['lead','offer','cancel','off'].includes(b.status)&&b.from&&b.to&&b.from<b.to);
+}
+function hotelDayPlan(records,date){
+ const valid=records.filter(b=>b.status!=='done'||date<=td);
+ const arrive=valid.filter(b=>b.from===date),depart=valid.filter(b=>b.to===date),night=valid.filter(b=>b.from<=date&&date<b.to),continuing=night.filter(b=>b.from<date);
+ const rooms=night.reduce((n,b)=>n+hotelStayRooms(b),0),guests=night.reduce((n,b)=>n+(+b.people||0),0);
+ const incomplete=night.filter(b=>!(b.guests||[]).length||(b.guests||[]).length<(+b.people||0)||(b.guests||[]).some(g=>!String(g.room??'').trim())).length;
+ return {arrive,depart,night,continuing,rooms,guests,incomplete};
+}
+const hotelCalendarLang=()=>({ru:'ru-RU',en:'en-US',uz:'uz-Latn-UZ'}[cfg.lang]||'ru-RU');
+function hotelDayLabel(d){return new Date(d+'T12:00:00').toLocaleDateString(hotelCalendarLang(),{day:'numeric',month:'long',year:'numeric'});}
+function hotelMonthShift(value,offset){const [y,m]=value.split('-').map(Number);return iso(new Date(y,m-1+offset,1)).slice(0,7);}
+function hotelDateGrid(month){
+ const [y,m]=month.split('-').map(Number),first=new Date(y,m-1,1),lead=(first.getDay()+6)%7,days=new Date(y,m,0).getDate(),count=Math.ceil((lead+days)/7)*7;
+ return Array.from({length:count},(_,i)=>iso(new Date(y,m-1,i-lead+1)));
+}
+function hotelScheduleSection(title,list,kind){
+ return `<section class="hotelScheduleSection"><div class="hotelScheduleLabel"><span class="hotelCalendarLegendDot ${kind}"></span><h4>${title}</h4><span>${list.length}</span></div>
+ ${list.length?list.map(b=>hotelDetailGroup(b,1)).join(''):`<p class="hotelScheduleEmpty">${ui('Нет групп','No groups','Guruhlar yo‘q')}</p>`}</section>`;
+}
+function hotelCalendar(h){
+ const records=hotelCalendarRecords(hotelDetailKey),selected=hotelDayPlan(records,hotelCalendarDate),capacity=hotelCapacity(h);
+ const monthTitle=new Date(hotelCalendarMonth+'-01T12:00:00').toLocaleDateString(hotelCalendarLang(),{month:'long',year:'numeric'});
+ const metric=(label,n,klass='')=>`<div class="${klass}"><small>${label}</small><strong>${n}</strong></div>`;
+ const weekdays=Array.from({length:7},(_,i)=>new Date(2026,11,28+i).toLocaleDateString(hotelCalendarLang(),{weekday:'short'}));
+ return `<section class="hotelCalendarPanel">
+ <div class="hotelCalendarTop"><div><h3>${ui('Календарь отеля','Hotel calendar','Mehmonxona taqvimi')}</h3><p>${ui('План заездов, выездов и номеров по броням турфирмы','Agency booking arrivals, departures and rooms','Turfirmaga tegishli bronlar, kelish va ketishlar')}</p></div><button class="hotelCalendarToday" data-hcal-today type="button">${ui('Сегодня','Today','Bugun')}</button></div>
+ <div class="hotelCalendarFrame"><div class="hotelCalendarNav"><button type="button" data-hcal-nav="-1" aria-label="${ui('Предыдущий месяц','Previous month','Oldingi oy')}">‹</button><strong>${monthTitle}</strong><button type="button" data-hcal-nav="1" aria-label="${ui('Следующий месяц','Next month','Keyingi oy')}">›</button></div>
+ <div class="hotelCalendarGrid"><div class="hotelCalendarWeekdays">${weekdays.map(w=>`<span>${w}</span>`).join('')}</div><div class="hotelCalendarDays">${hotelDateGrid(hotelCalendarMonth).map(date=>{const p=hotelDayPlan(records,date),inMonth=date.startsWith(hotelCalendarMonth);const label=hotelDayLabel(date)+' · '+ui('Номеров на ночь','Overnight rooms','Tunash xonalari')+': '+p.rooms+' · '+ui('Заездов','Arrivals','Kelishlar')+': '+p.arrive.length+' · '+ui('Выездов','Departures','Ketishlar')+': '+p.depart.length;return `<button type="button" data-hcal-day="${date}" class="hotelCalendarDay ${!inMonth?'outside ':''}${date===td?'isToday ':''}${p.rooms?'hasRooms ':''}${capacity&&p.rooms>capacity?'overCapacity':''}" aria-pressed="${date===hotelCalendarDate}" aria-label="${esc(label)}"><span class="hotelCalendarDateNum">${+date.slice(-2)}</span><span class="hotelCalendarMoves"><span class="arrival" ${p.arrive.length?'':'hidden'}>↘ ${p.arrive.length}</span><span class="departure" ${p.depart.length?'':'hidden'}>↗ ${p.depart.length}</span></span><strong class="hotelCalendarRoomNum">${p.rooms}<small> ${ui('ном.','rm','x.')}</small></strong></button>`}).join('')}</div></div>
+ <div class="hotelCalendarLegend"><span><i class="hotelCalendarLegendDot arrival"></i>${ui('Заезд','Arrival','Kelish')}</span><span><i class="hotelCalendarLegendDot departure"></i>${ui('Выезд','Departure','Ketish')}</span><span><i class="hotelCalendarLegendDot overnight"></i>${ui('Номеров на ночь','Rooms overnight','Tunash xonalari')}</span></div></div>
+ <div class="hotelSelectedDate"><h3>${hotelDayLabel(hotelCalendarDate)}</h3><span>${hotelCalendarDate===td?ui('Сегодня','Today','Bugun'):ui('По броням','Booking schedule','Bronlar bo‘yicha')}</span></div>
+ <div class="hotelCalendarMetrics">${metric(ui('Заезжают групп','Arriving groups','Keluvchi guruhlar'),selected.arrive.length,'arrivals')}${metric(ui('Выезжают групп','Departing groups','Ketuvchi guruhlar'),selected.depart.length,'departures')}${metric(ui('Номеров на ночь','Rooms overnight','Tunash xonalari'),selected.rooms+(capacity?' / '+capacity:''),'overnight')}${metric(ui('Гостей на ночь','Guests overnight','Tunovchi mehmonlar'),selected.guests)}</div>
+ ${capacity?`<div class="hotelCalendarCapacity"><div><span>${ui('Доля номерного фонда по нашим броням','Our bookings as share of hotel room count','Bizning bronlar ulushi')}</span><b>${Math.round(selected.rooms/capacity*100)}%</b></div><div class="hotelCalendarProgress" role="progressbar" aria-label="${ui('Доля номерного фонда','Share of hotel room count','Xonalar ulushi')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(selected.rooms/capacity*100))}"><span style="width:${Math.min(100,selected.rooms/capacity*100)}%"></span></div>${selected.rooms>capacity?`<p class="hotelCalendarWarning">${ui('По нашим броням превышено указанное количество номеров. Проверьте распределение.','Agency bookings exceed the recorded hotel room count. Review assignments.','Bronlar ko‘rsatilgan xona sonidan oshgan. Taqsimotni tekshiring.')}</p>`:''}</div>`:''}
+ <p class="hotelCapacityNote">${ui('Номера на ночь считаются с даты заезда до даты выезда, без дня выезда. Занятость других клиентов отеля неизвестна.','Overnight rooms include arrival day and exclude departure day. Other hotel guests are not tracked.','Tunash xonalari kelish kunidan ketish kunigacha hisoblanadi, ketish kuni kirmaydi. Boshqa mijozlar hisobga olinmaydi.')}${selected.incomplete?' '+ui('Групп с неполным размещением: ','Groups with incomplete room assignments: ','Xonalar to‘liq taqsimlanmagan guruhlar: ')+selected.incomplete+'.':''}</p>
+ <div class="hotelScheduleList">${hotelScheduleSection(ui('Заезды','Arrivals','Kelishlar'),selected.arrive,'arrival')}${hotelScheduleSection(ui('Выезды','Departures','Ketishlar'),selected.depart,'departure')}${hotelScheduleSection(ui('Продолжают проживание','Continuing stays','Yashashda davom etadi'),selected.continuing,'overnight')}</div>
+ </section>`;
+}
+function changeHotelCalendar(action,value=''){
+ if(action==='tab'){hotelDetailTab=value;drawHotelDetail();hotelDetail.scrollTop=0;hotelDetail.querySelector('[data-hcal-tab][aria-pressed="true"]')?.focus({preventScroll:true});return}
+ const scroll=hotelDetail.scrollTop;
+ if(action==='month'){hotelCalendarMonth=hotelMonthShift(hotelCalendarMonth,+value);hotelCalendarDate=td.startsWith(hotelCalendarMonth)?td:hotelCalendarMonth+'-01'}
+ if(action==='day'){hotelCalendarDate=value;hotelCalendarMonth=value.slice(0,7)}
+ if(action==='today'){hotelCalendarDate=td;hotelCalendarMonth=td.slice(0,7)}
+ drawHotelDetail();hotelDetail.scrollTop=scroll;
+ const target=action==='month'?'[data-hcal-nav="'+value+'"]':action==='today'?'[data-hcal-today]':'[data-hcal-day][aria-pressed="true"]';hotelDetail.querySelector(target)?.focus({preventScroll:true});
+}
+const hotelPriceText=(v,c)=>Number(v).toLocaleString('ru-RU',{maximumFractionDigits:2})+' '+({USD:'$',EUR:'€',UZS:'UZS'}[c]||c);
 function drawHotelDetail(){
  const h=hotels[hotelDetailKey];if(!h)return;
  const stays=hotelStays(hotelDetailKey),guests=stays.reduce((n,b)=>n+(+b.people||0),0),rooms=stays.reduce((n,b)=>n+hotelStayRooms(b),0),capacity=hotelCapacity(h);
  const metric=(label,n)=>`<div><small>${label}</small><strong>${n}</strong></div>`;
  hotelDetail.innerHTML=`<div class="hotelDetailHead"><div class="hotelDetailName"><div class="hotelMark" aria-hidden="true">▥</div><div><h2 id="hotelDetailTitle">${esc(h.name)}</h2><p>${esc(hotelCityName(cityOf(hotelDetailKey,h)))} · ${nice(td)}</p></div></div><button class="hotelClose" type="button" data-hdetail-close aria-label="${t('close')}">✕</button></div>
- <div class="hotelDetailBody"><div class="hotelDetailStats">${metric(ui('Всего номеров','Total rooms','Jami xonalar'),capacity??'—')}${metric(ui('Наши номера','Our booked rooms','Bizning xonalar'),rooms)}${metric(ui('Гостей сейчас','Guests in house','Hozir mehmonlar'),guests)}${metric(ui('Групп','Groups','Guruhlar'),stays.length)}</div>
+ <div class="hotelDetailBody"><div class="hotelDetailTabs" role="group" aria-label="${ui('Разделы отеля','Hotel sections','Mehmonxona bo‘limlari')}"><button type="button" aria-pressed="${hotelDetailTab==='now'}" data-hcal-tab="now">${ui('Проживают сейчас','Staying now','Hozir yashayotganlar')}</button><button type="button" aria-pressed="${hotelDetailTab==='calendar'}" data-hcal-tab="calendar">${ui('Календарь','Calendar','Taqvim')}</button></div>${hotelDetailTab==='calendar'?hotelCalendar(h):`<div class="hotelDetailStats">${metric(ui('Всего номеров','Total rooms','Jami xonalar'),capacity??'—')}${metric(ui('Наши номера','Our booked rooms','Bizning xonalar'),rooms)}${metric(ui('Гостей сейчас','Guests in house','Hozir mehmonlar'),guests)}${metric(ui('Групп','Groups','Guruhlar'),stays.length)}</div>
  <p class="hotelCapacityNote">${ui('Наши номера считаются по размещению в бронях турфирмы. Занятость других клиентов отеля неизвестна.','Our rooms are counted from agency bookings. Rooms occupied by other hotel guests are unknown.','Bizning xonalar turfirma bronlaridan hisoblanadi. Boshqa mijozlar band qilgan xonalar noma’lum.')}${capacity===null?' '+ui('Общее количество номеров не указано.','Total room count is not set.','Jami xona soni kiritilmagan.'):''}</p>
  <div class="hotelDetailSection"><h3>${ui('Группы в отеле','Groups in house','Mehmonxonadagi guruhlar')}</h3><span>${ui('Сегодня','Today','Bugun')} · ${nice(td)}</span></div>
- ${stays.length?`<div class="hotelStayList">${stays.map(hotelDetailGroup).join('')}</div>`:`<div class="hotelEmpty"><h3>${ui('Сейчас заселённых групп нет','No checked-in groups right now','Hozir joylashgan guruhlar yo‘q')}</h3><p>${ui('Здесь появятся гости после отметки о заселении.','Guests appear here after check-in.','Mehmonlar joylashgandan keyin shu yerda ko‘rinadi.')}</p></div>`}</div>
+ ${stays.length?`<div class="hotelStayList">${stays.map(hotelDetailGroup).join('')}</div>`:`<div class="hotelEmpty"><h3>${ui('Сейчас заселённых групп нет','No checked-in groups right now','Hozir joylashgan guruhlar yo‘q')}</h3><p>${ui('Здесь появятся гости после отметки о заселении.','Guests appear here after check-in.','Mehmonlar joylashgandan keyin shu yerda ko‘rinadi.')}</p></div>`}`}</div>
  <div class="hotelModalFooter">${sales()?`<button class="hotelSecondary" type="button" data-hdetail-edit>${ui('Изменить данные отеля','Edit hotel details','Mehmonxonani tahrirlash')}</button>`:''}<button class="p" type="button" data-hdetail-close>${t('close')}</button></div>`;
 }
-function openHotelDetail(k){if(!Object.hasOwn(hotels,k))return;hotelDetailKey=k;drawHotelDetail();if(!hotelDetail.open)hotelDetail.showModal();hotelDetail.scrollTop=0;}
+function openHotelDetail(k){if(!Object.hasOwn(hotels,k))return;hotelDetailKey=k;hotelDetailTab='now';hotelCalendarDate=td;hotelCalendarMonth=td.slice(0,7);drawHotelDetail();if(!hotelDetail.open)hotelDetail.showModal();hotelDetail.scrollTop=0;}
 
 function hotelCard(k,v){
  const count=hotelOccupancy(k),types=TYPES.filter(x=>v.p?.[x]);
@@ -1013,7 +1090,7 @@ function hotelCard(k,v){
  <div class="hotelOccupancy"><div><small>${ui('Проживают сейчас','Staying now','Hozir yashayotganlar')}</small><div class="hotelCount"><strong>${count}</strong><span>${t('ppl')}</span></div></div><span class="hotelStatus ${count?'active':''}"><i></i>${count?ui('Есть гости','Guests in house','Mehmonlar bor'):ui('Нет гостей','No guests','Mehmonlar yo‘q')}</span></div>
  <div class="hotelCapacityLine"><span>${ui('Всего номеров','Total rooms','Jami xonalar')}</span><b>${hotelCapacity(v)??'—'}</b></div><div class="hotelRatesTitle"><b>${ui('Тарифы номеров','Room rates','Xona tariflari')}</b><span>${esc(v.cur)} / ${ui('ночь','night','tun')}</span></div>
  <div class="hotelPrices"><div class="hotelPriceHead"><span>${t('type')}</span><span>${ui('Отелю','Cost','Tannarx')}</span><span>${ui('Клиенту','Retail','Mijozga')}</span></div>
- ${types.map(x=>`<div class="hotelPriceRow"><b>${x}</b><span>${Number(v.p[x]).toLocaleString('ru-RU')}</span><strong>${Number(v.retail?.[x]||v.p[x]).toLocaleString('ru-RU')}</strong></div>`).join('')||`<p class="hotelNoRates">${t('noprice')}</p>`}</div>
+ ${types.map(x=>`<div class="hotelPriceRow"><b>${x}</b><span>${esc(hotelPriceText(v.p[x],v.cur))}</span><strong>${esc(hotelPriceText(v.retail?.[x]||v.p[x],v.cur))}</strong></div>`).join('')||`<p class="hotelNoRates">${t('noprice')}</p>`}</div>
  ${sales()||director()?`<div class="hotelActions">${sales()?`<button data-he="${esc(k)}">${ui('Изменить тарифы','Edit rates','Tariflarni tahrirlash')}</button>`:''}${director()?`<button class="hotelDelete" data-hd="${esc(k)}">${t('del')}</button>`:''}</div>`:''}
  </article>`;
 }
@@ -1067,6 +1144,10 @@ document.addEventListener('click',e=>{
  const button=e.target.closest('button'),s=button?.dataset;
  if(!button){const tile=e.target.closest('[data-hotel-open]');if(tile&&!e.target.closest('a,input,textarea,select,label')&&!window.getSelection()?.toString())openHotelDetail(tile.dataset.hotelOpen);return}
  if('hopen'in s){openHotelDetail(s.hopen);return}
+ if('hcalTab'in s){changeHotelCalendar('tab',s.hcalTab);return}
+ if('hcalDay'in s){changeHotelCalendar('day',s.hcalDay);return}
+ if('hcalNav'in s){changeHotelCalendar('month',s.hcalNav);return}
+ if('hcalToday'in s){changeHotelCalendar('today');return}
  if('hdetailClose'in s){dismiss(hotelDetail);return}
  if('hdetailEdit'in s){const k=hotelDetailKey;hotelDetail.close();openHotelEditor(k);return}
  if('hbooking'in s){hotelDetail.close();card(s.hbooking);return}
