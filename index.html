@@ -670,7 +670,7 @@ const demoChoice=new URLSearchParams(location.search).get('demo')
 function populate(){
  data=[];hotels={};hist=[];costs=[];staff=[]
  const destinations=['Самарканд','Бухара','Хива','Ташкент','Самарканд','Бухара','Ташкент','Хива']
- const properties=['Registan Garden','Caravan House','Silk Courtyard','Atlas Plaza','Zarafshan View','Old Town Suites','Chorsu Residence','Khorezm Palace']
+ const properties=['Registan Garden','Caravan House','Silk Courtyard','The Tower Hotel','Zarafshan View','Old Town Suites','Chorsu Residence','Khorezm Palace']
  const markets=['Италия','Корея','Германия','Франция','Япония','Китай','Испания','Польша','Англия','Турция','Индия','Казахстан']
  const companies=['Meridian','Mosaic','Vela','Panorama','Sakura','Vista','Luna','Voyage','Horizon','Orion','Delta','Steppe']
  const names=['Лейла','Камиль','Анна','Эмиль','Яна','Марк','Лина','Максим','Алина','Алекс','Марта','Роман','Ольга','Давид','Лидия','Олег','Майя','Роберт','Дарья','Тимур']
@@ -871,15 +871,27 @@ Object.assign(L.uz,{hot:'Mehmonxonalar',type:'Xona turi',night1:'bir kecha',addr
 Object.assign(L.en,{hot:'Hotels',type:'Room type',night1:'per night',addr:'Add room',noprice:'No contract price',total:'Total',hname:'Hotel name',prices:'Contract price per room per night'});
 const contract=name=>Object.hasOwn(hotels,name.trim().toLowerCase())?hotels[name.trim().toLowerCase()]:null;
 const nights=b=>Math.max(1,Math.round((new Date(b.to)-new Date(b.from))/864e5));
+const UZCITIES=['Ташкент','Самарканд','Бухара','Хива',' Андижан','Наманган','Фергана','Коканд','Карши','Термез','Джизак','Нукус'].map(x=>x.trim());
+const cityOf=(k,h)=>h.city||data.find(b=>hk(b)===k&&UZCITIES.includes(b.city))?.city||'';
 function hotPage(){
-const h=hotels[he]||{name:'',cur:'USD',p:{}}
-return `<div class="bar">${menuBtn()}<h1>${t('hot')}</h1></div><div class="panel hform"><div class="two"><label>${t('hname')}<input id="hn" value="${esc(h.name)}"></label><label>${t('money')}<select id="hc">${opts([['USD','USD'],['UZS','UZS'],['EUR','EUR']],h.cur)}</select></label></div>
-<p>Тариф за номер за ночь. Если цена для клиента не указана, применяется договорный тариф без наценки.</p>
-<div class="rategrid"><small>Тип</small><small>Отелю</small><small>Для клиента</small>
-${TYPES.map(k=>`<b>${k}</b><input type="number" min="0.01" step="0.01" aria-label="${k} отелю" data-t="${k}" value="${h.p[k]||''}"><input type="number" min="0.01" step="0.01" aria-label="${k} для клиента" data-sell="${k}" value="${h.retail?.[k]||''}">`).join('')}</div>
-<button class="p" data-hs>${t('save')}</button></div>${Object.entries(hotels).map(([k,v])=>`<div class="item"><b>${esc(v.name)} · ${v.cur}</b><div class="mute">${TYPES.filter(x=>v.p[x]).map(x=>x+' · '+v.p[x]+' → '+(v.retail?.[x]||v.p[x])).join('　')}</div><button data-he="${esc(k)}">${t('edit')}</button><button data-hd="${esc(k)}">${t('del')}</button></div>`).join('')}`}
+const h=hotels[he]||{name:'',city:'',cur:'USD',p:{}};
+const tr=(r,e,u)=>ui(r,e,u);
+const live=(k)=>data.filter(b=>hk(b)===k&&b.status==='in'&&b.from<=td&&td<b.to);
+const groups=[...UZCITIES,''];
+return `<div class="bar">${menuBtn()}<h1>${t('hot')}</h1></div>
+<details class="panel hform" ${he?'open':''}><summary><b>${tr('Добавить или изменить отель','Add or edit hotel','Mehmonxona qo‘shish yoki tahrirlash')}</b></summary>
+<div class="two"><label>${tr('Город','City','Shahar')}<select id="hcity" required>${opts([['','—'],...UZCITIES.map(c=>[c,c])],he?cityOf(he,h):'')}</select></label><label>${t('hname')}<input id="hn" value="${esc(h.name)}"></label><label>${t('money')}<select id="hc">${opts([['USD','USD'],['UZS','UZS'],['EUR','EUR']],h.cur)}</select></label></div>
+<h3>Room rates</h3><p>${tr('Цена за номер за ночь','Price per room per night','Bir xona uchun bir kechalik narx')}</p>
+<div class="roomRateCards">${TYPES.map(k=>`<fieldset><legend>${k}</legend><label>${tr('Отелю','Cost','Tannarx')}<input type="number" min="0.01" step="0.01" data-t="${k}" value="${h.p[k]||''}"></label><label>${tr('Для клиента','Retail','Mijoz uchun')}<input type="number" min="0.01" step="0.01" data-sell="${k}" value="${h.retail?.[k]||''}"></label></fieldset>`).join('')}</div>
+<button class="p" data-hs>${t('save')}</button></details>
+<style>.roomRateCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}.roomRateCards fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}.roomRateCards input{width:100%}.cityHotels{border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:14px}.cityHotels summary,.hform summary{cursor:pointer}.hotelTile{border-top:1px solid var(--line);padding:14px 0}.hotelTile h3{margin:0 0 6px}.stayCount{color:var(--mute);font-size:14px}</style>
+${groups.map(c=>{const entries=Object.entries(hotels).filter(([k,v])=>cityOf(k,v)===c);if(!c&&!entries.length)return '';return `<details class="cityHotels" ${c==='Ташкент'||(he&&cityOf(he,h)===c)?'open':''}><summary><b>${c||tr('Без города','Unassigned','Shahar belgilanmagan')}</b> · ${entries.length} ${t('hot')}</summary>
+${entries.map(([k,v])=>{let active=live(k),n=active.reduce((sum,b)=>sum+(+b.people||0),0);return `<article class="hotelTile"><h3>${esc(v.name)}</h3><div class="stayCount">${tr('Проживают сейчас','Staying now','Hozir yashayotganlar')} · <b>${n}</b> ${t('ppl')}</div><h4>Room rates · ${esc(v.cur)}</h4>
+${TYPES.filter(x=>v.p[x]).map(x=>`<div>${x} · ${esc(v.p[x])} → ${esc(v.retail?.[x]||v.p[x])}</div>`).join('')}
+<button data-he="${esc(k)}">${t('edit')}</button><button data-hd="${esc(k)}">${t('del')}</button></article>`}).join('')}</details>`}).join('')}`;
+}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
-if('hs'in s){const name=$('#hn').value.trim();if(!name||name.toLowerCase()=="__proto__")return $('#hn').focus()
+if('hs'in s){const city=$('#hcity').value;if(!city){$('#hcity').focus();return}const name=$('#hn').value.trim();if(!name||name.toLowerCase()=="__proto__")return $('#hn').focus()
 const p={},retail={}
 for(const i of document.querySelectorAll('[data-t],[data-sell]')){
  if(!i.reportValidity())return
@@ -887,7 +899,7 @@ for(const i of document.querySelectorAll('[data-t],[data-sell]')){
 }
 if(!Object.keys(p).length||Object.keys(retail).some(k=>!p[k]))return alert('Заполните договорный тариф для каждого используемого типа номера.')
 if(name.toLowerCase()!==he&&contract(name))return alert('Гостиница уже есть в списке.')
-if(he)delete hotels[he];hotels[name.toLowerCase()]={name,cur:$('#hc').value,p,retail};he=''
+if(he)delete hotels[he];hotels[name.toLowerCase()]={name,city,cur:$('#hc').value,p,retail};he=''
 }else if('he'in s){he=s.he;render();window.scrollTo(0,0);return}
 else if('hd'in s){if(!s.ok){s.ok=1;b.textContent=t('sure');return}delete hotels[s.hd];he=''}else return;
 store('tourhotels',hotels);render()});
