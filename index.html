@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="bronly-release" content="hotel-directory-2026-12-29">
+<meta name="bronly-release" content="hotel-detail-2026-12-29">
 <title>Bronly • Travel CRM</title>
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#f5f5f7;--ink:#17181a;--mute:#6e7178;--line:#e4e4e8;--acc:#17181a;--red:#e0372f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -661,6 +661,37 @@ dialog.tips[open]{max-width:calc(100vw - 20px)}
 @media(max-width:900px){.hotelDirectory{grid-template-columns:160px minmax(0,1fr);gap:14px}.hotelCard{padding:15px}.hotelCityHeader h2{font-size:23px}}
 @media(max-width:720px){.hotelDirectory{display:block;padding:0 0 20px}.hotelCityRail{margin-bottom:18px;padding:10px 0;border-radius:12px}.hotelRailLabel{padding:0 12px 8px}.hotelCityList{display:flex;overflow-x:auto;gap:6px;padding:2px 10px 5px;scrollbar-width:thin;overscroll-behavior-x:contain}.hotelCityButton{flex:none;min-height:39px;white-space:nowrap;background:var(--bg);padding:7px 11px}.hotelCityButton[aria-pressed=true]{background:var(--selected)}.hotelCityNumber{min-width:20px;min-height:20px}.hotelCityHeader{gap:8px;margin-bottom:13px}.hotelCityHeader h2{font-size:21px}.hotelCityHeader p{font-size:11px}.hotelAdd{font-size:12px;padding:10px;min-height:42px}.hotelSearch{max-width:none;margin-bottom:12px}.hotelCards{gap:12px;grid-template-columns:1fr}.hotelCard{padding:15px;gap:13px}.hotelActions button{min-height:42px}.hotelModalHead,.hotelModalFooter{padding:14px 16px}.hotelModalBody{padding:16px}.hotelRateEditor{grid-template-columns:1fr;gap:10px}.hotelFields input,.hotelFields select,.hotelRateEditor input{font-size:16px}#hotelEditor{width:calc(100% - 18px);max-height:92dvh}}
 @media(prefers-reduced-motion:reduce){#hotelEditor[open]{animation:none}}
+
+/* Hotel profile and current guests */
+.hotelOpenCard{cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
+.hotelOpenCard:hover{border-color:var(--focus);box-shadow:0 5px 18px #00000009}
+.hotelCardLink{display:flex;align-items:center;gap:12px;min-width:0;text-align:left;width:100%;padding:0;background:transparent;border:0;color:var(--ink)}
+.hotelCardLink:hover{background:transparent}.hotelTitle{display:grid;gap:3px;flex:1}.hotelTitle>strong{font-size:17px;line-height:1.3;font-weight:750;overflow-wrap:anywhere;letter-spacing:-.3px}.hotelOpenArrow{font-size:26px;color:var(--mute);line-height:1;padding:0 4px}
+.hotelCapacityLine{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 0 12px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}.hotelCapacityLine b{color:var(--ink);font-size:15px}
+.hotelCapacityField{grid-column:1/-1}
+#hotelDetails{width:min(820px,calc(100% - 28px));max-height:min(91dvh,860px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto}
+#hotelDetails[open]{animation:hotelEditorIn .28s cubic-bezier(.2,.75,.25,1)}
+.hotelDetailHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);padding:20px 24px;border-bottom:1px solid var(--line)}
+.hotelDetailName{display:flex;align-items:center;min-width:0;gap:12px}.hotelDetailName h2{font-size:22px;line-height:1.25;letter-spacing:-.5px;margin:0 0 4px;overflow-wrap:anywhere}.hotelDetailName p{font-size:12px;color:var(--mute);margin:0}
+.hotelDetailBody{padding:20px 24px 24px}
+.hotelDetailStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hotelDetailStats>div{display:grid;gap:8px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.hotelDetailStats small{font-size:11px;color:var(--mute);line-height:1.4}.hotelDetailStats strong{font-size:27px;line-height:1.1;font-weight:750;letter-spacing:-.7px;color:var(--ink)}.hotelDetailStats>div:nth-child(3) strong{color:var(--green)}
+.hotelCapacityNote{font-size:11px;color:var(--mute);margin:9px 0 24px;line-height:1.5}
+.hotelDetailSection{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.hotelDetailSection h3{font-size:16px;margin:0}.hotelDetailSection>span{font-size:11px;color:var(--mute)}
+.hotelStayList{display:grid;gap:12px}
+.hotelStayGroup{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;margin:0}
+.hotelStayGroup summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 14px;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+.hotelStayGroup summary::-webkit-details-marker{display:none}.hotelStayGroup summary:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;border-radius:11px}
+.hotelStayName{min-width:0;display:grid;gap:4px}.hotelStayName strong{font-size:14px;overflow-wrap:anywhere}.hotelStayName small{font-size:11px;color:var(--mute)}
+.hotelStayDates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hotelStayDates>span{display:grid;gap:3px}.hotelStayDates small{font-size:10px;color:var(--mute)}.hotelStayDates b{font-size:12px;font-weight:650}
+.hotelStayChevron{font-size:19px;line-height:1;color:var(--mute);transition:transform .18s}.hotelStayGroup[open] .hotelStayChevron{transform:rotate(180deg)}.hotelStayGroup[open] summary{border-bottom:1px solid var(--line)}
+.hotelStayBody{padding:14px 16px;display:grid;gap:14px;justify-items:start}.hotelStayRooms{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hotelStayRoom{min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px}
+.hotelStayRoom header{display:flex;align-items:center;justify-content:space-between;gap:5px;border-bottom:1px solid var(--line);padding:0 0 8px;margin:0;color:var(--ink);font-size:12px}.hotelStayRoom header span{font-size:10px;color:var(--green);font-weight:700}
+.hotelStayRoom ul{display:grid;gap:6px;padding:0;margin:9px 0 0;list-style:none}.hotelStayRoom li{font-size:12px;overflow-wrap:anywhere;line-height:1.4}.hotelStayRoom li small{display:block;font-size:10px;color:var(--mute)}
+.hotelStayNote{font-size:12px;color:var(--mute);margin:0}
+@media(max-width:720px){#hotelDetails{width:calc(100% - 18px);max-height:92dvh}.hotelDetailHead{padding:14px 16px}.hotelDetailName h2{font-size:18px}.hotelDetailBody{padding:15px 14px 18px}.hotelDetailStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hotelDetailStats>div{padding:11px}.hotelDetailStats strong{font-size:24px}.hotelStayGroup summary{grid-template-columns:minmax(0,1fr) 14px;gap:9px;padding:12px}.hotelStayName{grid-column:1}.hotelStayDates{grid-column:1;grid-row:2;max-width:230px}.hotelStayChevron{grid-column:2;grid-row:1/3}.hotelStayBody{padding:12px}.hotelStayRooms{grid-template-columns:repeat(2,minmax(0,1fr))}.hotelStayRoom{padding:9px}.hotelDetailSection h3{font-size:15px}}
+@media(max-width:360px){.hotelStayRooms{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#hotelDetails[open]{animation:none}}
 </style></head><body>
 <div id="boarding" aria-hidden="true">
 <svg viewBox="0 0 500 330" fill="currentColor">
@@ -746,7 +777,7 @@ function populate(){
  const cur=i===6?'UZS':i===7?'EUR':'USD',k=cur==='UZS'?12500:1,base=(34+i*4)*k
  const p={SNGL:base,ST:base+16*k,SD:base+32*k},retail={}
  for(const type in p)retail[type]=p[type]+(20+i*2)*k
- hotels[name.toLowerCase()]={name,city:destinations[i],cur,p,retail}
+ hotels[name.toLowerCase()]={name,city:destinations[i],cur,p,retail,totalRooms:[84,42,58,112,68,35,96,74][i]}
  })
  let id=23000
  for(let offset=-2;offset<=1;offset++){
@@ -754,10 +785,10 @@ function populate(){
  for(let day=1;day<=end;day++){
  const date=iso(new Date(y,m,day))
  for(let j=0;j<(day%4===0?3:day%3===0?1:2);j++){
- const no=++id,idx=(no*5+day+j*3)%8,market=(no*7+j*3)%12,h=contract(properties[idx]),k=h.cur==='UZS'?12500:1
+ const no=++id,towerDemo=date===shift(td,-1)&&j===0,idx=towerDemo?3:(no*5+day+j*3)%8,market=(no*7+j*3)%12,h=contract(properties[idx]),k=h.cur==='UZS'?12500:1
  const to=shift(date,2+no%4),people=2+(no*7)%23
  const guests=Array.from({length:people},(_,i)=>({name:names[(no+i)%20]+' '+last[(no*3+Math.floor(i/4)+i)%20],room:String(1+Math.floor(i/2)),type:i===people-1&&people%2?'SNGL':no%4?'ST':'SD',age:'',child:false,pass:''}))
- const status=no%23===0?'cancel':to<=td?'done':date<td?'in':'booked'
+ const status=towerDemo?'in':no%23===0?'cancel':to<=td?'done':date<td?'in':'booked'
  const b={id:no,no,group:markets[market]+' · '+companies[market]+' '+String(no).slice(-3),city:destinations[idx],hotel:h.name,from:date,to,people,status,guests,owner:managers[no%4],contact:guests[0].name,source:channels[(day+j)%4],note:'Встреча группы в холле',phone:'',account:'',due:shift(date,-3),payments:[],tasks:[],voucher:date<=td,tickets:date<=td,visa:true,transfer:no%3!==0}
  Object.assign(b,priceFor(b,guests))
  if(status!=='cancel'){
@@ -941,15 +972,46 @@ const hotelCityName=c=>c||ui('Без города','No city','Shahar belgilanmag
 let hotelCity='Ташкент',hotelQuery='';
 const hotelDialog=document.body.appendChild(document.createElement('dialog'));
 hotelDialog.id='hotelEditor';hotelDialog.setAttribute('aria-labelledby','hotelEditorTitle');
-function hotelOccupancy(k){
- return data.filter(b=>String(b.hotel||'').trim().toLowerCase()===k&&b.status==='in'&&b.from<=td&&td<b.to).reduce((n,b)=>n+(+b.people||0),0);
+const hotelDetail=document.body.appendChild(document.createElement('dialog'));
+hotelDetail.id='hotelDetails';hotelDetail.setAttribute('aria-labelledby','hotelDetailTitle');
+let hotelDetailKey='';
+function hotelStays(k){
+ return data.filter(b=>String(b.hotel||'').trim().toLowerCase()===k&&b.status==='in'&&b.from<=td&&td<=b.to).sort((a,b)=>a.to.localeCompare(b.to)||a.from.localeCompare(b.from)||String(a.group||'').localeCompare(String(b.group||'')));
 }
+function hotelRoomsFor(b){
+ const rooms=new Map();for(const g of (b.guests||[])){const n=String(g.room??'').trim();if(!rooms.has(n))rooms.set(n,[]);rooms.get(n).push(g)}
+ return [...rooms.entries()].sort((a,b)=>!a[0]?1:!b[0]?-1:a[0].localeCompare(b[0],undefined,{numeric:true}));
+}
+const hotelStayRooms=b=>hotelRoomsFor(b).filter(([room])=>room!=='').length;
+const hotelOccupancy=k=>hotelStays(k).reduce((n,b)=>n+(+b.people||0),0);
+const hotelCapacity=h=>Number.isSafeInteger(+h.totalRooms)&&+h.totalRooms>0?+h.totalRooms:null;
+function hotelDetailGroup(b,i){
+ const rooms=hotelRoomsFor(b),count=hotelStayRooms(b),unassigned=rooms.find(([r])=>!r)?.[1].length||0,missing=Math.max(0,(+b.people||0)-(b.guests||[]).length);
+ return `<details class="hotelStayGroup" ${i===0?'open':''}>
+ <summary><div class="hotelStayName"><strong>${esc(b.group||ui('Группа','Group','Guruh'))}</strong><small>№${esc(b.no)} · ${esc(b.people)} ${t('ppl')} · ${count} ${ui('ном.','rooms','xona')}</small></div><div class="hotelStayDates"><span><small>${t('from')}</small><b>${nice(b.from)}</b></span><span><small>${t('to')}</small><b>${nice(b.to)}</b></span></div><span class="hotelStayChevron" aria-hidden="true">⌄</span></summary>
+ <div class="hotelStayBody">${rooms.length?`<div class="hotelStayRooms">${rooms.map(([n,guests])=>`<div class="hotelStayRoom"><header><strong>${n?ui('Номер','Room','Xona')+' '+esc(n):ui('Без номера','Unassigned room','Xona belgilanmagan')}</strong><span>${esc([...new Set(guests.map(x=>x.type).filter(Boolean))].join(' / ')||'—')}</span></header><ul>${guests.map(g=>`<li>${esc(g.name||ui('Имя не указано','Name not provided','Ism ko‘rsatilmagan'))}${g.child?`<small>${t('child')}</small>`:''}</li>`).join('')}</ul></div>`).join('')}</div>`:`<p class="hotelStayNote">${ui('Список гостей пока не заполнен.','Guest list is not filled in yet.','Mehmonlar ro‘yxati hali to‘ldirilmagan.')}</p>`}
+ ${missing||unassigned?`<p class="hotelStayNote">${missing?ui('Гостей без записи: ','Guests missing from list: ','Ro‘yxatda yo‘q mehmonlar: ')+missing:''}${missing&&unassigned?' · ':''}${unassigned?ui('Без номера: ','Without room: ','Xonasiz: ')+unassigned:''}</p>`:''}
+ <button type="button" class="hotelSecondary" data-hbooking="${esc(b.id)}">${ui('Открыть бронь','Open booking','Bronni ochish')} <span aria-hidden="true">↗</span></button></div></details>`;
+}
+function drawHotelDetail(){
+ const h=hotels[hotelDetailKey];if(!h)return;
+ const stays=hotelStays(hotelDetailKey),guests=stays.reduce((n,b)=>n+(+b.people||0),0),rooms=stays.reduce((n,b)=>n+hotelStayRooms(b),0),capacity=hotelCapacity(h);
+ const metric=(label,n)=>`<div><small>${label}</small><strong>${n}</strong></div>`;
+ hotelDetail.innerHTML=`<div class="hotelDetailHead"><div class="hotelDetailName"><div class="hotelMark" aria-hidden="true">▥</div><div><h2 id="hotelDetailTitle">${esc(h.name)}</h2><p>${esc(hotelCityName(cityOf(hotelDetailKey,h)))} · ${nice(td)}</p></div></div><button class="hotelClose" type="button" data-hdetail-close aria-label="${t('close')}">✕</button></div>
+ <div class="hotelDetailBody"><div class="hotelDetailStats">${metric(ui('Всего номеров','Total rooms','Jami xonalar'),capacity??'—')}${metric(ui('Наши номера','Our booked rooms','Bizning xonalar'),rooms)}${metric(ui('Гостей сейчас','Guests in house','Hozir mehmonlar'),guests)}${metric(ui('Групп','Groups','Guruhlar'),stays.length)}</div>
+ <p class="hotelCapacityNote">${ui('Наши номера считаются по размещению в бронях турфирмы. Занятость других клиентов отеля неизвестна.','Our rooms are counted from agency bookings. Rooms occupied by other hotel guests are unknown.','Bizning xonalar turfirma bronlaridan hisoblanadi. Boshqa mijozlar band qilgan xonalar noma’lum.')}${capacity===null?' '+ui('Общее количество номеров не указано.','Total room count is not set.','Jami xona soni kiritilmagan.'):''}</p>
+ <div class="hotelDetailSection"><h3>${ui('Группы в отеле','Groups in house','Mehmonxonadagi guruhlar')}</h3><span>${ui('Сегодня','Today','Bugun')} · ${nice(td)}</span></div>
+ ${stays.length?`<div class="hotelStayList">${stays.map(hotelDetailGroup).join('')}</div>`:`<div class="hotelEmpty"><h3>${ui('Сейчас заселённых групп нет','No checked-in groups right now','Hozir joylashgan guruhlar yo‘q')}</h3><p>${ui('Здесь появятся гости после отметки о заселении.','Guests appear here after check-in.','Mehmonlar joylashgandan keyin shu yerda ko‘rinadi.')}</p></div>`}</div>
+ <div class="hotelModalFooter">${sales()?`<button class="hotelSecondary" type="button" data-hdetail-edit>${ui('Изменить данные отеля','Edit hotel details','Mehmonxonani tahrirlash')}</button>`:''}<button class="p" type="button" data-hdetail-close>${t('close')}</button></div>`;
+}
+function openHotelDetail(k){if(!Object.hasOwn(hotels,k))return;hotelDetailKey=k;drawHotelDetail();if(!hotelDetail.open)hotelDetail.showModal();hotelDetail.scrollTop=0;}
+
 function hotelCard(k,v){
  const count=hotelOccupancy(k),types=TYPES.filter(x=>v.p?.[x]);
- return `<article class="hotelCard" data-hotel-search="${esc(v.name.toLowerCase())}">
- <div class="hotelCardHead"><div class="hotelMark" aria-hidden="true"><span>▥</span></div><div class="hotelTitle"><h3>${esc(v.name)}</h3><small>${esc(hotelCityName(cityOf(k,v)))}</small></div></div>
+ return `<article class="hotelCard hotelOpenCard" data-hotel-open="${esc(k)}" data-hotel-search="${esc(v.name.toLowerCase())}">
+ <button class="hotelCardHead hotelCardLink" type="button" data-hopen="${esc(k)}"><span class="hotelMark" aria-hidden="true">▥</span><span class="hotelTitle"><strong>${esc(v.name)}</strong><small>${esc(hotelCityName(cityOf(k,v)))}</small></span><span class="hotelOpenArrow" aria-hidden="true">›</span></button>
  <div class="hotelOccupancy"><div><small>${ui('Проживают сейчас','Staying now','Hozir yashayotganlar')}</small><div class="hotelCount"><strong>${count}</strong><span>${t('ppl')}</span></div></div><span class="hotelStatus ${count?'active':''}"><i></i>${count?ui('Есть гости','Guests in house','Mehmonlar bor'):ui('Нет гостей','No guests','Mehmonlar yo‘q')}</span></div>
- <div class="hotelRatesTitle"><b>${ui('Тарифы номеров','Room rates','Xona tariflari')}</b><span>${esc(v.cur)} / ${ui('ночь','night','tun')}</span></div>
+ <div class="hotelCapacityLine"><span>${ui('Всего номеров','Total rooms','Jami xonalar')}</span><b>${hotelCapacity(v)??'—'}</b></div><div class="hotelRatesTitle"><b>${ui('Тарифы номеров','Room rates','Xona tariflari')}</b><span>${esc(v.cur)} / ${ui('ночь','night','tun')}</span></div>
  <div class="hotelPrices"><div class="hotelPriceHead"><span>${t('type')}</span><span>${ui('Отелю','Cost','Tannarx')}</span><span>${ui('Клиенту','Retail','Mijozga')}</span></div>
  ${types.map(x=>`<div class="hotelPriceRow"><b>${x}</b><span>${Number(v.p[x]).toLocaleString('ru-RU')}</span><strong>${Number(v.retail?.[x]||v.p[x]).toLocaleString('ru-RU')}</strong></div>`).join('')||`<p class="hotelNoRates">${t('noprice')}</p>`}</div>
  ${sales()||director()?`<div class="hotelActions">${sales()?`<button data-he="${esc(k)}">${ui('Изменить тарифы','Edit rates','Tariflarni tahrirlash')}</button>`:''}${director()?`<button class="hotelDelete" data-hd="${esc(k)}">${t('del')}</button>`:''}</div>`:''}
@@ -980,7 +1042,7 @@ function openHotelEditor(key=''){
  const linked=key&&data.some(b=>String(b.hotel||'').trim().toLowerCase()===key);
  hotelDialog.innerHTML=`<form id="hotelEditForm">
  <div class="hotelModalHead"><div><h2 id="hotelEditorTitle">${key?ui('Изменить отель','Edit hotel','Mehmonxonani tahrirlash'):ui('Добавить отель','Add hotel','Mehmonxona qo‘shish')}</h2><p>${ui('Гостиница и договорные тарифы','Hotel and contract rates','Mehmonxona va shartnoma tariflari')}</p></div><button type="button" class="hotelClose" data-hclose aria-label="${t('close')}">✕</button></div>
- <div class="hotelModalBody"><div class="hotelFields"><label>${t('city')}<select id="hcity" required>${opts([['','—'],...[...new Set([...UZCITIES,...(h.city?[h.city]:[])])].map(c=>[esc(c),esc(c)])],esc(key?cityOf(key,h):hotelCity))}</select></label><label>${t('hname')}<input id="hn" required maxlength="120" value="${esc(h.name)}" ${linked?'readonly':''}></label><label>${t('money')}<select id="hc">${opts([['USD','USD'],['UZS','UZS'],['EUR','EUR']],h.cur)}</select></label></div>
+ <div class="hotelModalBody"><div class="hotelFields"><label>${t('city')}<select id="hcity" required>${opts([['','—'],...[...new Set([...UZCITIES,...(h.city?[h.city]:[])])].map(c=>[esc(c),esc(c)])],esc(key?cityOf(key,h):hotelCity))}</select></label><label>${t('hname')}<input id="hn" required maxlength="120" value="${esc(h.name)}" ${linked?'readonly':''}></label><label>${t('money')}<select id="hc">${opts([['USD','USD'],['UZS','UZS'],['EUR','EUR']],h.cur)}</select></label><label class="hotelCapacityField">${ui('Всего номеров в отеле','Total rooms in hotel','Mehmonxonadagi jami xonalar')}<input id="hcapacity" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="—" value="${hotelCapacity(h)??''}"></label></div>
  ${linked?`<p class="hotelFieldNote">${ui('Название связано с существующими бронями. Его нельзя изменить здесь.','The name is linked to existing bookings and cannot be changed here.','Nom mavjud bronlarga bog‘langan, bu yerda o‘zgartirib bo‘lmaydi.')}</p>`:''}
  <div class="hotelRateEditorHeading"><h3>${ui('Тарифы номеров','Room rates','Xona tariflari')}</h3><p>${ui('За номер за ночь. Оставьте тип пустым, если его нет в отеле. Без цены клиенту применяется тариф отеля.','Per room per night. Leave unavailable room types blank. If retail is empty, the contract rate is used.','Bir xona uchun bir kechaga. Mavjud bo‘lmagan xonalarni bo‘sh qoldiring. Mijoz narxi bo‘lmasa, shartnoma narxi qo‘llaniladi.')}</p></div>
  <div class="hotelRateEditor">${TYPES.map(k=>`<fieldset><legend>${k}</legend><label>${ui('Отелю','Cost','Tannarx')}<input type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="—" data-t="${k}" value="${h.p?.[k]||''}"></label><label>${ui('Клиенту','Retail','Mijozga')}<input type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="—" data-sell="${k}" value="${h.retail?.[k]||''}"></label></fieldset>`).join('')}</div><p class="hotelError" role="alert" hidden></p></div>
@@ -991,17 +1053,23 @@ function openHotelEditor(key=''){
 hotelDialog.addEventListener('close',()=>{he='';hotelDialog.innerHTML=''});
 hotelDialog.addEventListener('submit',e=>{
  if(e.target.id!=='hotelEditForm')return;e.preventDefault();if(!sales())return;
- const city=$('#hcity').value,name=$('#hn').value.trim(),key=name.toLowerCase(),p={},retail={};
+ const city=$('#hcity').value,name=$('#hn').value.trim(),key=name.toLowerCase(),p={},retail={},capacity=$('#hcapacity').value.trim(),totalRooms=capacity===''?null:Number(capacity);
  const error=msg=>{const el=hotelDialog.querySelector('.hotelError');el.textContent=msg;el.hidden=false;el.scrollIntoView({block:'nearest'})};
+ if(totalRooms!==null&&(!Number.isSafeInteger(totalRooms)||totalRooms<1||totalRooms>100000))return error(ui('Укажите целое количество номеров.','Enter a whole number of rooms.','Xonalar sonini butun son bilan kiriting.'));
  if(!city||!name||['__proto__','constructor','prototype'].includes(key))return error(ui('Укажите город и название отеля.','Enter a valid city and hotel name.','Shahar va nomni kiriting.'));
  for(const i of hotelDialog.querySelectorAll('[data-t],[data-sell]'))if(+i.value>0)(i.dataset.t?p:retail)[i.dataset.t||i.dataset.sell]=+i.value;
  if(!Object.keys(p).length||Object.keys(retail).some(k=>!p[k]))return error(ui('Укажите договорный тариф хотя бы для одного типа номера.','Enter a contract rate for every offered room type.','Kamida bitta xona turining shartnoma tarifini kiriting.'));
  if(key!==he&&contract(name))return error(ui('Гостиница уже есть в списке.','This hotel already exists.','Bu mehmonxona ro‘yxatda bor.'));
- if(he&&he!==key)delete hotels[he];hotels[key]={name,city,cur:$('#hc').value,p,retail};
+ const previous=hotels[he]||{};if(he&&he!==key)delete hotels[he];hotels[key]={...previous,name,city,cur:$('#hc').value,p,retail,totalRooms};
  hotelCity=city;hotelQuery='';he='';hotelDialog.close();store('tourhotels',hotels);render();
 });
 document.addEventListener('click',e=>{
- const s=e.target.closest('button')?.dataset;if(!s)return;
+ const button=e.target.closest('button'),s=button?.dataset;
+ if(!button){const tile=e.target.closest('[data-hotel-open]');if(tile&&!e.target.closest('a,input,textarea,select,label')&&!window.getSelection()?.toString())openHotelDetail(tile.dataset.hotelOpen);return}
+ if('hopen'in s){openHotelDetail(s.hopen);return}
+ if('hdetailClose'in s){dismiss(hotelDetail);return}
+ if('hdetailEdit'in s){const k=hotelDetailKey;hotelDetail.close();openHotelEditor(k);return}
+ if('hbooking'in s){hotelDetail.close();card(s.hbooking);return}
  if('hcitySelect'in s){hotelCity=s.hcitySelect;hotelQuery='';render();const active=document.querySelector('.hotelCityButton[aria-pressed=true]');active?.focus({preventScroll:true});active?.scrollIntoView({block:'nearest',inline:'nearest'});return}
  if('hadd'in s){openHotelEditor();return}
  if('he'in s){openHotelEditor(s.he);return}
