@@ -1510,7 +1510,7 @@ let bookingListFilters={status:'',city:'',owner:'',sort:'priority',page:1};
 const bookingListPageSize=20;
 const bookingListArchived=b=>['done','cancel','off'].includes(b.status);
 function bookingListScope(){return ['active','arrive','depart','archive','all'].includes(filter)?filter:'active'}
-function bookingScopeMatch(b,scope){return scope==='all'||(scope==='archive'?bookingListArchived(b):!bookingListArchived(b)&&(scope==='active'||scope==='arrive'&&b.from===td||scope==='depart'&&b.to===td))}
+function bookingScopeMatch(b,scope){if(scope==='all')return true;if(scope==='archive')return bookingListArchived(b);if(scope==='active')return !bookingListArchived(b);return !['cancel','off'].includes(b.status)&&(scope==='arrive'?b.from===td:scope==='depart'&&b.to===td)}
 function bookingListQuery(b){const q0=q.trim().toLowerCase();if(!q0)return true;const normalized=q0.replace(/^№\s*/,'');return [b.group,b.no,groupNoText(b.no),b.hotel,b.city,b.phone,b.contact,b.owner,...(b.guests||[]).map(g=>g.name)].join(' ').toLowerCase().includes(normalized)||(/^\+?[\d\s()-]+$/.test(normalized)&&digits(normalized).length>=4&&digits(b.phone).includes(digits(normalized)))}
 function bookingListMatches(all){
  const f=bookingListFilters,scope=bookingListScope();
